@@ -3,10 +3,14 @@
 turn_on:
   name: Turn on outlet
   description: Turn on a specific outlet by number
-  target:
-    device:
-      integration: netcommander
   fields:
+    device_id:
+      name: Device
+      description: The NetCommander to act on
+      required: true
+      selector:
+        device:
+          integration: netcommander
     outlet_number:
       name: Outlet number
       description: The outlet number to turn on (1-N)
@@ -21,10 +25,14 @@ turn_on:
 turn_off:
   name: Turn off outlet
   description: Turn off a specific outlet by number
-  target:
-    device:
-      integration: netcommander
   fields:
+    device_id:
+      name: Device
+      description: The NetCommander to act on
+      required: true
+      selector:
+        device:
+          integration: netcommander
     outlet_number:
       name: Outlet number
       description: The outlet number to turn off (1-N)
@@ -39,10 +47,14 @@ turn_off:
 reboot:
   name: Reboot outlet
   description: Reboot an outlet (turn off, wait, turn on)
-  target:
-    device:
-      integration: netcommander
   fields:
+    device_id:
+      name: Device
+      description: The NetCommander to act on
+      required: true
+      selector:
+        device:
+          integration: netcommander
     outlet_number:
       name: Outlet number
       description: The outlet number to reboot (1-N)
@@ -57,13 +69,23 @@ reboot:
 turn_on_all:
   name: Turn on all outlets
   description: Turn on all outlets on the device
-  target:
-    device:
-      integration: netcommander
+  fields:
+    device_id:
+      name: Device
+      description: The NetCommander to act on
+      required: true
+      selector:
+        device:
+          integration: netcommander
 
 turn_off_all:
   name: Turn off all outlets
   description: Turn off all outlets on the device
-  target:
-    device:
-      integration: netcommander
+  fields:
+    device_id:
+      name: Device
+      description: The NetCommander to act on
+      required: true
+      selector:
+        device:
+          integration: netcommander

@@ -19,7 +19,7 @@ test: ## Run all tests (unit only, no integration)
 	uv run pytest -m "not integration"
 
 test-unit: ## Run unit tests only
-	uv run pytest tests/test_client.py tests/test_models.py tests/test_ha_coordinator.py tests/test_ha_config_flow.py -v
+	uv run pytest tests/test_client.py tests/test_models.py tests/test_ha_coordinator.py tests/test_ha_config_flow.py tests/test_ha_services.py -v
 
 test-integration: ## Run integration tests (requires device)
 	@echo "Running integration tests - requires NETCOMMANDER_HOST and RUN_INTEGRATION_TESTS=1"

@@ -27,21 +27,34 @@ _LOGGER = logging.getLogger(__name__)
 
 PLATFORMS: list[Platform] = [Platform.SWITCH, Platform.SENSOR, Platform.BUTTON]
 
-# Service schemas
+# Service schemas. Every service names its NetCommander in a device_id field
+# (a device selector in services.yaml). It is not a service target: a target
+# arrives as a list, and Home Assistant does not allow a device filter on one.
+ATTR_DEVICE_ID = "device_id"
+
+SERVICE_ALL_OUTLETS_SCHEMA = vol.Schema(
+    {
+        vol.Required(ATTR_DEVICE_ID): cv.string,
+    }
+)
+
 SERVICE_TURN_ON_SCHEMA = vol.Schema(
     {
+        vol.Required(ATTR_DEVICE_ID): cv.string,
         vol.Required(ATTR_OUTLET_NUMBER): cv.positive_int,
     }
 )
 
 SERVICE_TURN_OFF_SCHEMA = vol.Schema(
     {
+        vol.Required(ATTR_DEVICE_ID): cv.string,
         vol.Required(ATTR_OUTLET_NUMBER): cv.positive_int,
     }
 )
 
 SERVICE_REBOOT_SCHEMA = vol.Schema(
     {
+        vol.Required(ATTR_DEVICE_ID): cv.string,
         vol.Required(ATTR_OUTLET_NUMBER): cv.positive_int,
     }
 )
@@ -80,7 +93,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:  #
     async def handle_turn_on(call: ServiceCall) -> None:
         """Handle turn on service call."""
         outlet_number = call.data[ATTR_OUTLET_NUMBER]
-        device_id = call.data.get("device_id")
+        device_id = call.data.get(ATTR_DEVICE_ID)
 
         if device_id:
             coordinator = await _get_coordinator_for_device(hass, device_id)
@@ -90,7 +103,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:  #
     async def handle_turn_off(call: ServiceCall) -> None:
         """Handle turn off service call."""
         outlet_number = call.data[ATTR_OUTLET_NUMBER]
-        device_id = call.data.get("device_id")
+        device_id = call.data.get(ATTR_DEVICE_ID)
 
         if device_id:
             coordinator = await _get_coordinator_for_device(hass, device_id)
@@ -100,7 +113,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:  #
     async def handle_reboot(call: ServiceCall) -> None:
         """Handle reboot service call."""
         outlet_number = call.data[ATTR_OUTLET_NUMBER]
-        device_id = call.data.get("device_id")
+        device_id = call.data.get(ATTR_DEVICE_ID)
 
         if device_id:
             coordinator = await _get_coordinator_for_device(hass, device_id)
@@ -109,7 +122,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:  #
 
     async def handle_turn_on_all(call: ServiceCall) -> None:
         """Handle turn on all service call."""
-        device_id = call.data.get("device_id")
+        device_id = call.data.get(ATTR_DEVICE_ID)
 
         if device_id:
             coordinator = await _get_coordinator_for_device(hass, device_id)
@@ -119,7 +132,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:  #
 
     async def handle_turn_off_all(call: ServiceCall) -> None:
         """Handle turn off all service call."""
-        device_id = call.data.get("device_id")
+        device_id = call.data.get(ATTR_DEVICE_ID)
 
         if device_id:
             coordinator = await _get_coordinator_for_device(hass, device_id)
@@ -141,9 +154,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:  #
             DOMAIN, "reboot", handle_reboot, schema=SERVICE_REBOOT_SCHEMA
         )
     if not hass.services.has_service(DOMAIN, "turn_on_all"):
-        hass.services.async_register(DOMAIN, "turn_on_all", handle_turn_on_all)
+        hass.services.async_register(
+            DOMAIN, "turn_on_all", handle_turn_on_all, schema=SERVICE_ALL_OUTLETS_SCHEMA
+        )
     if not hass.services.has_service(DOMAIN, "turn_off_all"):
-        hass.services.async_register(DOMAIN, "turn_off_all", handle_turn_off_all)
+        hass.services.async_register(
+            DOMAIN,
+            "turn_off_all",
+            handle_turn_off_all,
+            schema=SERVICE_ALL_OUTLETS_SCHEMA,
+        )
 
     return True
 
