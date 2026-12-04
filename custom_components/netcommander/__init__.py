@@ -21,7 +21,7 @@ from .const import (
 )
 from .coordinator import NetCommanderCoordinator
 
-__version__ = "2026.11.25"
+__version__ = "2026.12.03"
 
 _LOGGER = logging.getLogger(__name__)
 

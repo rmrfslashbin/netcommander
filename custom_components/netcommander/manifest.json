@@ -9,5 +9,5 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/rmrfslashbin/netcommander/issues",
   "requirements": ["pydantic>=1.10.0"],
-  "version": "2026.11.25"
+  "version": "2026.12.03"
 }

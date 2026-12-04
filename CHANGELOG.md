@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2026.12.03] - 2026-12-03
+
+### Fixed
+- Passes hassfest again. The NetCommander services (`turn_on_all`,
+  `turn_off_all` and the per-outlet services) name their device in a
+  `device_id` field with a device selector, instead of a service target with
+  a device filter, which Home Assistant does not allow. Each service now
+  registers a schema that requires `device_id`.
+
+### Changed
+- `aiohttp` is no longer listed in the integration's requirements; Home
+  Assistant ships it.
+
 ## [2026.11.25] - 2026-11-25
 
 ### Fixed
